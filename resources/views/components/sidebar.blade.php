@@ -19,6 +19,19 @@
 
         {{-- Navigations --}}
         <x-ui.nav-item-side href="{{ route('dashboard') }}">Dashboard</x-ui.nav-item-side>
+
+        @if (session('user_id_role') == 1)
+        <x-ui.nav-item-side href="{{ route('show-daftar-toko') }}" icon="fa-solid fa-store">Daftar Toko</x-ui.nav-item-side>
+        @endif
+
+        @if (session('user_id_role') == 5)
+        <x-ui.nav-item-side href="{{ route('show-daftar-toko-sales') }}" icon="fa-solid fa-store">Daftar Toko</x-ui.nav-item-side>
+        @endif
+
+        @if (session('user_id_role') == 1 || session('user_id_role') == 5)
+        <x-ui.nav-item-side href="{{ route('show-kunjungan-toko-sales') }}" icon="fa-solid fa-location-dot">Kunjungan Toko</x-ui.nav-item-side>
+        @endif
+
         {{-- End Navigations --}}
 
         {{-- <x-ui.collapseSideNavItem icon="" nav_name="Coba" >

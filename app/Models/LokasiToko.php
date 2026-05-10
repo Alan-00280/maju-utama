@@ -10,4 +10,6 @@ class LokasiToko extends Model
     protected $primaryKey = 'barcode';
     protected $guarded = ['barcode'];
     public $timestamps = false;
+    public $incrementing = false;
+    protected $keyType = 'string';
 }

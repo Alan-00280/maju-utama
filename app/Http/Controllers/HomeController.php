@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Http\Controllers;
+use App\Models\LokasiToko;
 use Illuminate\Support\Facades\Session;
 
 class HomeController extends Controller
@@ -32,30 +33,27 @@ class HomeController extends Controller
     // ADMINISTRATOR PAGES
     // ----------------------------------------
 
-    /**
-     * Show the application dashboard.
-     *
-     * @return \Illuminate\Contracts\Support\Renderable
-     */
-
     public function dashboard()
     {
         $user_role_id = Session::get('user_id_role');
-        if ($user_role_id == 1) {
-            return view('dashboard.index', [
-
-            ]);
-        }
-        // } elseif ($user_role_id == 3) {
-        //     return view(
-        //         'vendor.index-dashboard',
-        //         [
-
-        //         ]
-        //     );
-        // }
-        return view('home');
+        return view('dashboard.index', [$user_role_id]);
     }
 
-    
+    public function DaftarToko()  {
+        $lokasi_toko = LokasiToko::all();
+        return view('dashboard.daftar-toko.index', compact('lokasi_toko'));
+    }
+
+    public function KunjunganTokoAddLocation() {
+        return view('dashboard.daftar-toko.add');
+    }
+
+    // ----------------------------------------
+    // SALES PAGES
+    // ----------------------------------------
+    public function KunjunganToko()  {
+        $lokasi_toko = LokasiToko::all();
+        return view('sales.kunjungan-toko.index', compact('lokasi_toko'));
+    }
+
 }

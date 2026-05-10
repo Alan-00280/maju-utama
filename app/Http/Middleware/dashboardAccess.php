@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Auth;
 use Session;
 use Symfony\Component\HttpFoundation\Response;
 
-class isAnyAdmin
+class dashboardAccess
 {
     /**
      * Handle an incoming request.
@@ -28,12 +28,8 @@ class isAnyAdmin
             Auth::logout();
             return redirect('/login');
         }
-        
-        // dd(Session::get('user_id_role'));
-        if (
-            Session::get('user_id_role') !== 3 &&
-            Session::get('user_id_role') !== 1
-        ) {
+
+        if (Session::get('user_id_role') !== 5 && Session::get('user_id_role') !== 1) {
             return back()->with('error', 'Akses Ditolak!');
         }
 

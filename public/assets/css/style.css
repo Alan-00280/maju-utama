@@ -22355,16 +22355,16 @@ code {
   background-color: transparent;
 }
 .btn-inverse-secondary.active, .btn-inverse-secondary:active, .show > .btn-inverse-secondary.dropdown-toggle {
-  color: #ffffff;
+  color: #142433;
   background-color: #c3bdbd;
   border-color: #c3bdbd;
 }
 
 .btn-secondary:not(.btn-light) {
-  color: #ffffff;
+  color: #142433;
 }
 .btn-secondary:not(.btn-light):hover, .btn-secondary:not(.btn-light):focus, .btn-secondary:not(.btn-light):active {
-  color: #ffffff;
+  color: #142433;
 }
 .btn-secondary:not(.btn-light):focus, .btn-secondary:not(.btn-light):active {
   background: #c3bdbd;
@@ -25773,14 +25773,14 @@ dl li {
   content: "\f0140";
 }
 .sidebar .nav .nav-item.active {
-  background: #ffffff;
+  background: #f0f0f0;
 }
 .sidebar .nav .nav-item.active > .nav-link .menu-title {
-  color: #727d8a;
+  color: #282e33;
   font-family: "ubuntu-medium", sans-serif;
 }
 .sidebar .nav .nav-item.active > .nav-link i {
-  color: #727d8a;
+  color: #282e33;
 }
 .sidebar .nav .nav-item:hover {
   background: #fcfcfc;

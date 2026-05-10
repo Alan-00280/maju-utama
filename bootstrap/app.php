@@ -1,7 +1,9 @@
 <?php
 
+use App\Http\Middleware\dashboardAccess;
 use App\Http\Middleware\isAdministrator;
 use App\Http\Middleware\isAnyAdmin;
+use App\Http\Middleware\isSales;
 use App\Http\Middleware\isVendorAdmin;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -16,8 +18,8 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->alias([
             'isAdministrator' => isAdministrator::class,
-            'isVendorAdmin' => isVendorAdmin::class,
-            'isAnyAdmin' => isAnyAdmin::class,
+            'dashboardAccess' => dashboardAccess::class,
+            'isSales' => isSales::class
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
