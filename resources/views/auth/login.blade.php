@@ -7,7 +7,8 @@
                 <div class="col-lg-4 mx-auto">
                     <div class="auth-form-light text-left p-5">
                         <div class="brand-logo">
-                            <a href="/"><img src="{{ asset('/assets/images/logo.svg') }}"></a>
+                            {{-- <a href="/"><img src="{{ asset('/assets/images/logo.svg') }}"></a> --}}
+                            <h1>Login</h1>
                         </div>
                         <h4>Hello! let's get started</h4>
                         <h6 class="font-weight-light">Sign in to continue.</h6>
@@ -57,11 +58,11 @@
                                 @endif
                             </div>
 
-                            <div class="mb-2 d-grid gap-2">
+                            {{-- <div class="mb-2 d-grid gap-2">
                                 <a href="{{ route('google-login-redirect') }}" class="btn btn-block btn-google auth-form-btn">
                                     <i class="mdi mdi-google me-2"></i>Using Google
                                 </a>
-                            </div>
+                            </div> --}}
 
                             {{-- <div class="text-center mt-4 font-weight-light"> 
                                 Don't have an account? <a href="register.html" class="text-primary">Create</a>

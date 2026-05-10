@@ -1,8 +1,14 @@
 <nav class="navbar default-layout-navbar col-lg-12 col-12 p-0 fixed-top d-flex flex-row">
     <div class="text-center navbar-brand-wrapper d-flex align-items-center justify-content-start">
-        <a class="navbar-brand brand-logo" href="/"><img src="/assets/images/logo.svg" alt="logo" /></a>
-        <a class="navbar-brand brand-logo-mini" href="/"><img src="/assets/images/logo-mini.svg"
-                alt="logo" /></a>
+        {{-- <a class="navbar-brand brand-logo" href="/"><img src="/assets/images/logo.svg" alt="logo" /></a> --}}
+        <a class="navbar-brand brand-logo" href="/" style="color: var(--primary-color);">
+            <i class="fa-solid fa-truck-fast fs-3"></i>
+            <span class="fw-bold">Maju Jaya</span>
+        </a>
+        <a class="navbar-brand brand-logo-mini" href="/" style="color: var(--primary-color);">
+            {{-- <img src="/assets/images/logo-mini.svg" alt="logo" /> --}}
+            <i class="fa-solid fa-truck-fast fs-3"></i>
+        </a>
     </div>
     <div class="navbar-menu-wrapper d-flex align-items-stretch">
         <button class="navbar-toggler navbar-toggler align-self-center" type="button" data-toggle="minimize">
