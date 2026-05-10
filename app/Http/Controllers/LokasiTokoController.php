@@ -25,7 +25,7 @@ class LokasiTokoController extends Controller
             'accuracy' => $request->accuracy,
         ]);
 
-        return redirect(route('show-kunjugan-toko'))->with('success', 'Lokasi toko berhasil ditambahkan.');
+        return redirect(route('show-daftar-toko'))->with('success', 'Lokasi toko berhasil ditambahkan.');
     }
 
     public function update(Request $request)
@@ -83,5 +83,17 @@ class LokasiTokoController extends Controller
         ->setWarnings(false);
 
         return $pdf->stream('label.pdf');
+    }
+
+    public function getLokasiByBarcode(Request $request) 
+    {
+        $lokasiToko = LokasiToko::findOrFail($request->barcode);
+
+        return response()->json([
+            'data' => $lokasiToko,
+            'msg' => "found lokasi toko",
+            'success' => true,
+            'status' => 200,
+        ], 200);
     }
 }

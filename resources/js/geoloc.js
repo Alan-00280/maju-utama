@@ -27,3 +27,33 @@ export function getAccuratePosition(targetAccuracy = 50, maxWait = 8000) {
     );
   });
 }
+
+function haversine(lat1, lng1, lat2, lng2) {
+    const R = 6371000
+
+    const PI = Math.PI;
+
+    const dLat = (lat2 - lat1) * PI / 180;
+    const dLng = (lng2 - lng1) * PI / 180;
+
+    const a =
+        Math.sin(dLat / 2) ** 2 +
+        Math.cos(lat1 * PI / 180) *
+        Math.cos(lat2 * PI / 180) *
+        Math.sin(dLng / 2) ** 2;
+
+    const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+
+    return R * c; // in meter
+}
+
+export function isAtLocation(lat1, lng1, lat2, lng2, accr1, accr2) {
+    const THRESHOLD = 150
+
+    const dist = haversine(lat1, lng1, lat2, lng2)
+    const effectiveThreshold = THRESHOLD + accr1 + accr2
+
+    return dist <= effectiveThreshold
+}
+
+

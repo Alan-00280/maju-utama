@@ -7,7 +7,7 @@ export default defineConfig({
             input: [
                 'resources/sass/app.scss',
                 'resources/js/app.js',
-                'resources/js/scan.js',
+                'resources/js/scan_location_market.js',
                 'resources/js/geoloc.js'
             ],
             refresh: true,

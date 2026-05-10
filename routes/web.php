@@ -15,7 +15,8 @@ Route::prefix('sales')
         Route::get('/daftar-toko', [App\Http\Controllers\HomeController::class, 'DaftarToko'])->name('show-daftar-toko-sales');
 
         Route::get('/kunjungan-toko', [App\Http\Controllers\HomeController::class, 'KunjunganToko'])->name('show-kunjungan-toko-sales');
-
+        Route::post('/kunjungan-toko/get', [LokasiTokoController::class, 'getLokasiByBarcode'])->name('get-lokasi-toko-sales');
+        
     }
 );
 
